@@ -1,0 +1,142 @@
+<body>
+  <header class="ba">
+    <div class="aa">
+      <!-- <button class="search-container" type="submit"><i class="fa fa-search"></i></button> -->
+    </div>
+  </header>
+  <div class="container text-center">
+    <div class="row">
+      <div class="col-md-4">
+        <!-- <div class="imgBx"></div> -->
+        <div class="card text-center cc" style="width: 23rem">
+         <!-- <div class="imgBx"></div> -->
+          <div class="card-body">
+            <div class="row above" style="margin-bottom: 2%; height: 5px;">
+              <div class="col-6">
+                <input type="date" (change)="getName($event)" class="dat" [value]="startDate | date:'yyyy-MM-dd'"  name="lname">
+                <!-- <div ng-app="myApp" ng-controller="Ctrl">
+                  <div class="input-append">
+                     
+                      <button type="button" class="btn" data-toggle="datepicker"> <i class="icon-calendar cal"></i>
+                      </button>
+                      <input type="text" (change)="getName($event)" [value]="startDate | date:'yyyy-MM-dd'" b-datepicker ng-model="date"  class="dat"/>
+                  </div> 
+              </div> -->
+              
+              </div>
+              <div class="col-6">
+                <div *ngIf="!editing" (click)="edit()">
+                  <!-- </div> (click)="onEdit()"> -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-pen-fill" viewBox="0 0 16 16">
+                    <path
+                      d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001z" />
+                  </svg>
+                </div>
+                <div *ngIf="editing" (click)="edit()">
+                  <!-- {{title}} -->
+                  <div (click)="getclick($event)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                      class="bi bi-check2" viewBox="0 0 16 16">
+                      <path
+                        d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
+                    </svg>
+                  </div>
+                  <!-- <input type="text" (click)="editing=true" class="bi bi-pen-fill"  name="msg" id="msg"> -->
+                  <!-- <div class="bi bi-check2">
+                    <p *ngFor="let notes of startDate">{{notes}}</p> /////ngFor accepts only string formates not an array type here startdate is an arraytype thats shows console error
+                    
+                  </div> -->
+                </div>
+              </div>
+              <!-- <button type="submit"><i class="bi bi-pen-fill"></i></button> -->
+              <div *ngIf="!editing" class="imgBx">
+                <p *ngFor="let notes of stickynotes" class="textnotes">{{notes}}</p>
+              </div>
+              <form class="lineCount">
+                <div *ngIf="editing">
+                  <textarea (keydown)=onKeydownEvent($event) class="bi bi-pen-fill textbox" [(ngModel)]="selectedNotes"
+                    name="msg" id="msg" rows="6" cols="39" style="height:117px;"></textarea>
+                  <div *ngIf="alert" class="danger" style="color:rgb(234, 92, 92)">Limit Exceeds
+                    <!-- <span lines="true"></span> -->
+                  </div>
+                </div>
+              </form> 
+            </div>
+            <!-- <div class="clearfix" style="height: 1px;"></div> -->
+            <!-- <div *ngIf="!editing" class="imgBx">
+              <p *ngFor="let notes of stickynotes">{{notes}}</p>
+            </div>
+            <form class="lineCount">
+              <div *ngIf="editing">
+                <textarea (keydown)=onKeydownEvent($event) class="bi bi-pen-fill textbox" [(ngModel)]="selectedNotes"
+                  name="msg" id="msg" row="6" cols="39" style="height:100px;"></textarea>
+                <div *ngIf="alert" class="danger" style="color:rgb(234, 92, 92)">Limit Exceeds
+                  <span lines="true"></span>
+                </div>
+              </div>
+            </form> -->
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+
+        <!-- </div>style="position: relative;margin-left: 35%;"> -->
+        <div class="card dd" style="width: 23rem;">
+          <div class="row">
+            <div class="row xx">
+              <div class="col-4 bg">pending</div>
+              <div class="col-4 bp">approved</div>
+              <div class="col-4 bg">rejected</div>
+            </div>
+            <div class="row">
+              <div class="col-4 rm">1</div>
+              <div class="col-4 rm">1</div>
+              <div class="col-4 rm">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-md-4" style="position: relative;margin-left: 35%;"> -->
+      <div class="col-md-4">
+        <div class="card ee" style="width: 22rem;">
+          <div class="row">
+            <div class="row xx">
+              <!-- <div class="col-4 bg">SL</div>
+              <div class="col-4 bp">CL</div>
+              <div class="col-4 bg">PL</div> -->
+              <div class="col-md-4 bg" *ngFor="let leave of leavearray">
+                {{leave}}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-4 right">11</div>
+              <div class="col-4 right">9</div>
+              <div class="col-4 right">3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- </div> -->
+    </div>
+  </div>
+<app-calendar></app-calendar>
+  
+  
+ <!-- <router-outlet></router-outlet>  -->
+
+   <!-- <div class="row text-center">
+    <div class="col-md-4">
+      <div class="btn-group">
+        <div
+          class="btn btn-primary"
+          mwlCalendarPreviousView
+          [view]="view"
+          [(viewDate)]="viewDate"
+          (viewDateChange)="activeDayIsOpen = false">
+          Previous
+        </div>
+      </div>
+    </div>
+  </div>   -->

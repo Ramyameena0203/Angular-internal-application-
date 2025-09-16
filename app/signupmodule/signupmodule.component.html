@@ -1,0 +1,70 @@
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-4 col-md-8 col-sm-8">
+            <div class="card shadow">
+                <div class="card-title text-center border-bottom">
+                    <h4>Sign up</h4>
+                </div>
+                <div class="card-body">
+                      <!-- <div *ngIf="alert" class="alert alert-danger" role="alert">
+                        User Already Exists
+                      </div> -->
+                      <div [ngClass]="{'visibility': !alert}" class="alert alert-danger visibility" role="alert">
+                        User Already Exists
+                      </div>
+                    <form [formGroup] ="signupForm" >
+                        <div class="mb-4">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="name" class="form-control" name="name" formControlName="name" required> 
+                        </div>
+                        <div class="mb-4">
+                            <label for="contact" class="form-label">Contact No</label>
+                            <input type="number" class="form-control" name="contact" formControlName="contact" >
+                               <div *ngIf="signupForm.get('contact')?.invalid && signupForm.get('contact')?.touched" >
+                                <p class="contactno" style="margin-bottom: -24px;" >*Maximum 10 digit</p>
+                               </div> 
+                                <!-- <div [ngClass]="{'contactno': !alert}" role="alert">
+                                    Maximum 10 digit
+                                  </div> -->
+                               <!-- *ngIf ="contact.invalid && (contact.touched || contact.dirty)"> -->
+                                   <!-- <span class="error" *ngIf="contact.errors?.required">Mobile Number is Required</span>
+                                   <span class="error" *ngIf="contact.errors?.pattern">Enter only Number</span> -->
+                            
+                             <!--  *ngIf="loginForm.get('emailid')?.invalid && loginForm.get('emailid')?.touched" -->
+
+                            <!-- [ngClass]="{
+                                'is-invalid' : reactiveForm.get('password')?.invalid && reactiveForm.get('password')?.touched,
+                                'is-valid' : reactiveForm.get('password')?.valid && reactiveForm.get('password')?.touched
+                            }">
+                            <div class="invalid-feedback" style="height: 2px;">
+                                Invalid password
+                            </div> -->
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" formControlName="email" required
+                            [ngClass]="{
+                                'is-invalid' : signupForm.get('email')?.invalid && signupForm.get('email')?.touched,
+                                'is-valid' : signupForm.get('email')?.valid && signupForm.get('email')?.touched
+                             }">
+                
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" formControlName="password" >
+                        </div>
+                        <div class="d-grid">
+                            <button  type="submit" class="btn btn-primary" [disabled]="!signupForm.valid" (click)="onRegister()">Register Now</button>
+                            <!-- <div *ngIf="alert" class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <strong></strong>Email Already Exists
+                                <button (click)="alert()" type="submit" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div> -->
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>                        
